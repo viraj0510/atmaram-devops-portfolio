@@ -1,0 +1,9 @@
+node_modules
+.next
+out
+.git
+.github
+.openai
+.env*
+*.tsbuildinfo
+dist

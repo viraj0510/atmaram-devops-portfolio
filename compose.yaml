@@ -1,0 +1,9 @@
+services:
+  portfolio:
+    build:
+      context: .
+      args:
+        NEXT_PUBLIC_FORMSUBMIT_ID: ${NEXT_PUBLIC_FORMSUBMIT_ID:-}
+    ports:
+      - "8080:8080"
+    restart: unless-stopped

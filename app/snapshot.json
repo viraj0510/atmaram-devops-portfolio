@@ -1,0 +1,38 @@
+[
+  {
+    "name": "argocd-demos",
+    "pushed_at": "2026-12-24T15:55:41Z",
+    "stargazers_count": 0,
+    "language": null
+  },
+  {
+    "name": "argocd-eks-config",
+    "pushed_at": "2026-12-26T10:45:43Z",
+    "stargazers_count": 0,
+    "language": null
+  },
+  {
+    "name": "docker-project-1",
+    "pushed_at": "2026-11-20T15:24:36Z",
+    "stargazers_count": 0,
+    "language": "JavaScript"
+  },
+  {
+    "name": "kubernetes-practice",
+    "pushed_at": "2026-12-08T15:44:54Z",
+    "stargazers_count": 0,
+    "language": "Shell"
+  },
+  {
+    "name": "terraform-eks-cluster",
+    "pushed_at": "2026-12-14T07:49:57Z",
+    "stargazers_count": 0,
+    "language": "HCL"
+  },
+  {
+    "name": "terraform-multistage-environment",
+    "pushed_at": "2026-12-13T05:40:04Z",
+    "stargazers_count": 0,
+    "language": "HCL"
+  }
+]
