@@ -40,8 +40,6 @@ Expect all four A records, the GitHub CNAME, a JSON status of ok and a PDF respo
 
 Run `npm ci` on Node.js 24, then `npm run dev` to work locally. Run `npm run lint && npm run build && node scripts/check.mjs` to reproduce the CI checks. After launch, commit changes and push main. Pull requests run checks without deploying. The Actions workflow builds the Next.js static export, checks required assets and deploys out/ to Pages. No external cloud token is required. Docker is optional for local testing with `docker compose up --build`.
 
-## Contact delivery
-
 
 ## Contact Delivery
 
