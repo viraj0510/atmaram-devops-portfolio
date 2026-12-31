@@ -42,7 +42,63 @@ Run `npm ci` on Node.js 24, then `npm run dev` to work locally. Run `npm run lin
 
 ## Contact delivery
 
-GitHub Pages has no server-side form handler. This build keeps LinkedIn messaging available until email delivery is activated. To enable email without publishing the recipient address, open https://atmaram.live/setup-email.html after DNS and HTTPS work. Enter your inbox in your own browser, submit, and activate the form through the provider's email. The provider processes the submitted details. In the repository under Settings → Secrets and variables → Actions → Variables, set **NEXT_PUBLIC_FORMSUBMIT_ID** to FormSubmit's public anonymous ID, without a URL prefix. This is a public value. Never enter an email address, activation URL, password or secret token. Use Actions → Deploy portfolio → Run workflow on main to rebuild. Test inbox delivery before relying on the form. The previous server-side delivery test was rejected, so delivery remains unverified.
+
+## Contact Delivery
+
+The portfolio uses Web3Forms to process contact form
+submissions directly from the frontend, without requiring
+a dedicated backend server.
+
+### Configuration
+
+1. Create a form at [Web3Forms](https://web3forms.com/).
+2. Generate a public form access key.
+3. Create a `.env.local` file in the project root.
+4. Configure the following environment variable:
+
+   ```env
+   NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY=YOUR_ACCESS_KEY
+   ```
+
+### GitHub Actions Deployment
+
+Navigate to:
+
+Settings → Secrets and variables → Actions → Variables
+
+Create a repository variable named
+`NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` and enter your
+Web3Forms access key.
+
+The GitHub Actions workflow injects this variable
+during the Next.js production build.
+
+### Features
+
+- Direct email delivery through the Web3Forms API.
+- Serverless contact form integration.
+- Real-time submission status.
+- Success and error notifications.
+- Basic honeypot spam protection.
+- No external page redirection.
+- Compatible with GitHub Pages and Docker.
+
+### Validation
+
+Run the following commands to verify the integration:
+
+```bash
+npm run build
+node --env-file=.env.local scripts/check.mjs
+```
+
+After deployment, submit a test message through the
+[portfolio contact form](https://atmaram.live/#contact)
+and verify email delivery in the configured inbox.
+
+### Documentation
+
+- [Web3Forms Documentation](https://docs.web3forms.com/)
 
 ## Content and sources
 
@@ -50,4 +106,4 @@ Six DevOps case studies distinguish personal work, a community app, and a forked
 
 - https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site
 - https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages
-- https://formsubmit.co/documentation
+- https://docs.web3forms.com/
