@@ -16,7 +16,7 @@ jobs:
     env:
       NEXT_TELEMETRY_DISABLED: "1"
       NEXT_PUBLIC_SITE_URL: https://atmaram.live
-      NEXT_PUBLIC_FORMSUBMIT_ID: ${{ vars.NEXT_PUBLIC_FORMSUBMIT_ID }}
+      NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY: ${{ vars.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY }}
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6

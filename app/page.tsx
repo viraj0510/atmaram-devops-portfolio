@@ -739,57 +739,96 @@ function Activity() {
     </section>
   );
 }
+
 function Contact() {
   const [state, change] = useState("");
-  const id = process.env.NEXT_PUBLIC_FORMSUBMIT_ID || "";
-  const ready = /^[a-zA-Z0-9_-]{12,120}$/.test(id);
+  const [sending, setSending] = useState(false);
+
+  const accessKey =
+    process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY || "";
+
+  const ready = Boolean(accessKey.trim());
+
   async function prepare(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+
     const form = e.currentTarget;
     const fields = new FormData(form);
-    const name = String(fields.get("name")).trim();
-    const message = String(fields.get("message")).trim();
-    if (!name || !message || fields.get("_honey")) {
-      e.preventDefault();
-      change("Please check your name and message.");
+
+    if (!ready) {
+      change("Contact form is unavailable. Please connect on LinkedIn.");
       return;
     }
-    if (ready) {
-      change("Check the FormSubmit tab for confirmation. You can keep this page open until then.");
-      return;
-    }
-    e.preventDefault();
+
+    if (fields.get("botcheck")) return;
+
+    fields.append("access_key", accessKey);
+    fields.append("subject", "New DevOps Portfolio Inquiry");
+    fields.append("from_name", "Atmaram Portfolio");
+
+    setSending(true);
+    change("Sending your message...");
+
     try {
-      await navigator.clipboard.writeText(message + "\n\n" + name + "\n" + fields.get("email"));
-      change("Copied. Paste your message into LinkedIn to send it.");
+      const response = await fetch(
+        "https://api.web3forms.com/submit",
+        {
+          method: "POST",
+          body: fields,
+        }
+      );
+
+      const result = await response.json();
+
+      if (response.ok && result.success) {
+        change("Message sent successfully! Thank you for reaching out.");
+        form.reset();
+      } else {
+        change("Unable to send your message. Please try again.");
+      }
     } catch {
-      change("Please copy your message manually and open LinkedIn.");
+      change("Network error. Please try again later.");
+    } finally {
+      setSending(false);
     }
   }
+
   return (
     <section id="contact" className="wrap blockSection contact">
       <div>
         <Title label="Contact">Let’s connect.</Title>
+
         <p>
-          Have a DevOps role in mind or a question about one of my projects? {ready ? "Email me here or connect on LinkedIn." : "Connect with me on LinkedIn."}
+          Have a DevOps role in mind or a question about one of
+          my projects? Email me here or connect on LinkedIn.
         </p>
+
         <div className="actions">
           <a className="subLink" href={linked}>
             <Icon name="LinkedIn" />
             LinkedIn
           </a>
+
           <a className="subLink" href={gh}>
             <Icon name="GitHub" />
             GitHub
           </a>
         </div>
+
         <CV />
       </div>
-      <form onSubmit={prepare} method="post" target="_blank" rel="noopener"
-        action={ready ? "https://formsubmit.co/" + id : undefined}>
+
+      <form onSubmit={prepare}>
         <label>
           Name
-          <input autoComplete="name" name="name" required maxLength={90} />
+          <input
+            autoComplete="name"
+            name="name"
+            required
+            maxLength={90}
+          />
         </label>
+
         <label>
           Email
           <input
@@ -800,25 +839,41 @@ function Contact() {
             maxLength={200}
           />
         </label>
+
         <label>
           Message
-          <textarea name="message" required rows={4} maxLength={1200} />
+          <textarea
+            name="message"
+            required
+            rows={4}
+            maxLength={1200}
+          />
         </label>
-        <input type="hidden" name="_subject" value="DevOps portfolio inquiry" />
-        <input type="hidden" name="_template" value="table" />
-        <input type="text" name="_honey" tabIndex={-1} autoComplete="off" hidden />
-        <button className="btn primary">
-          {ready ? <Mail size={17} /> : <Copy size={17} />}
-          {ready ? "Send Message" : "Copy message for LinkedIn"}
+
+        <input
+          type="checkbox"
+          name="botcheck"
+          tabIndex={-1}
+          hidden
+        />
+
+        <button
+          type="submit"
+          className="btn primary"
+          disabled={sending || !ready}
+        >
+          <Mail size={17} />
+          {sending ? "Sending..." : "Send Message"}
         </button>
+
         <div role="status" aria-live="polite">
-          {state || (ready ? "FormSubmit opens in a new tab to confirm submission." : "")}
-          {state && !ready && <a href={linked} target="_blank" rel="noreferrer"> Open LinkedIn</a>}
+          {state || (!ready ? "Please connect on LinkedIn." : "")}
         </div>
       </form>
     </section>
   );
 }
+
 export default function Home() {
   return (
     <MotionConfig reducedMotion="user">
